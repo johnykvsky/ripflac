@@ -1,11 +1,11 @@
 [package]
-name = "riprust"
-version = "0.0.1"
+name = "ripflac"
+version = "0.0.2"
 edition = "2024"
 # What eframe 0.38 needs. CI checks that this version still builds.
 rust-version = "1.95"
 description = "Secure audio CD ripper that proves its rips are right"
-repository = "https://github.com/johnykvsky/riprust"
+repository = "https://github.com/johnykvsky/ripflac"
 license = "MIT"
 publish = false
 

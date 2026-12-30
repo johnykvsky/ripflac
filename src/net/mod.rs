@@ -12,7 +12,7 @@ use std::time::Duration;
 
 /// `MusicBrainz` asks for a way to reach the makers of an app.
 const AGENT: &str = concat!(
-    "riprust/",
+    "ripflac/",
     env!("CARGO_PKG_VERSION"),
     " ( ",
     env!("CARGO_PKG_REPOSITORY"),
@@ -163,7 +163,7 @@ mod tests {
     #[test]
     fn says_who_is_asking() {
         assert!(
-            AGENT.ends_with(" ( https://github.com/johnykvsky/riprust )"),
+            AGENT.ends_with(" ( https://github.com/johnykvsky/ripflac )"),
             "{AGENT}"
         );
     }

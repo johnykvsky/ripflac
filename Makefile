@@ -1,7 +1,7 @@
 # Installs for the current user by default. For everyone:
 #   make build && sudo make install PREFIX=/usr/local
 PREFIX ?= $(HOME)/.local
-BIN     = target/release/riprust
+BIN     = target/release/ripflac
 NOTICES = target/THIRD-PARTY-LICENSES.txt
 SHARE   = $(DESTDIR)$(PREFIX)/share
 FILE   ?=
@@ -32,7 +32,7 @@ check: lint test ## What CI runs: do this before a push
 
 # Only needed after a change to the icon.
 icon: ## Make the window icon from the SVG (needs rsvg-convert)
-	rsvg-convert -w 128 -h 128 data/riprust.svg -o data/riprust.png
+	rsvg-convert -w 128 -h 128 data/ripflac.svg -o data/ripflac.png
 
 # Releases need it: most licenses of the libraries and fonts ask for a copy.
 licenses: ## Collect the licenses of all libraries (needs cargo-about and python3)
@@ -42,18 +42,18 @@ licenses: ## Collect the licenses of all libraries (needs cargo-about and python
 # Doesn't build by itself, so that "sudo make install" never runs cargo as root.
 install: ## Install the built app, menu entry and icon
 	@test -x $(BIN) || { echo "Run 'make build' first."; exit 1; }
-	install -Dm755 $(BIN) "$(DESTDIR)$(PREFIX)/bin/riprust"
-	install -Dm644 data/riprust.svg "$(SHARE)/icons/hicolor/scalable/apps/riprust.svg"
-	install -Dm644 LICENSE "$(SHARE)/licenses/riprust/LICENSE"
-	@if [ -f $(NOTICES) ]; then install -m644 $(NOTICES) "$(SHARE)/licenses/riprust/"; fi
+	install -Dm755 $(BIN) "$(DESTDIR)$(PREFIX)/bin/ripflac"
+	install -Dm644 data/ripflac.svg "$(SHARE)/icons/hicolor/scalable/apps/ripflac.svg"
+	install -Dm644 LICENSE "$(SHARE)/licenses/ripflac/LICENSE"
+	@if [ -f $(NOTICES) ]; then install -m644 $(NOTICES) "$(SHARE)/licenses/ripflac/"; fi
 	install -d "$(SHARE)/applications"
-	sed 's|^Exec=riprust|Exec=$(PREFIX)/bin/riprust|' data/riprust.desktop > "$(SHARE)/applications/riprust.desktop"
+	sed 's|^Exec=ripflac|Exec=$(PREFIX)/bin/ripflac|' data/ripflac.desktop > "$(SHARE)/applications/ripflac.desktop"
 	@$(MAKE) --no-print-directory refresh
 
 uninstall: ## Remove what install added (settings are kept)
-	rm -f "$(DESTDIR)$(PREFIX)/bin/riprust" "$(SHARE)/applications/riprust.desktop" \
-	  "$(SHARE)/icons/hicolor/scalable/apps/riprust.svg"
-	rm -rf "$(SHARE)/licenses/riprust"
+	rm -f "$(DESTDIR)$(PREFIX)/bin/ripflac" "$(SHARE)/applications/ripflac.desktop" \
+	  "$(SHARE)/icons/hicolor/scalable/apps/ripflac.svg"
+	rm -rf "$(SHARE)/licenses/ripflac"
 	@$(MAKE) --no-print-directory refresh
 
 # Tells the desktop about the change. Skipped for staged installs. An icon cache

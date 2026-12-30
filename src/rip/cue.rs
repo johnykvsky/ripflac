@@ -57,7 +57,7 @@ pub fn sheet(album: &Album, catalog: Option<&str>, kind: &str, tracks: &[CueTrac
     }
     line(
         0,
-        format!("REM COMMENT \"riprust {}\"", env!("CARGO_PKG_VERSION")),
+        format!("REM COMMENT \"ripflac {}\"", env!("CARGO_PKG_VERSION")),
     );
     if let Some(catalog) = catalog {
         line(0, format!("CATALOG {catalog}"));

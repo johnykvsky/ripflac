@@ -326,7 +326,7 @@ fn finds_problems_before_reading() {
     // Nothing was created.
     assert!(listing(dir.path()).is_empty());
     let mut plan = base.clone();
-    plan.output.folder = "/proc/riprust".into();
+    plan.output.folder = "/proc/ripflac".into();
     assert!(matches!(rip(&plan, &mut sim).outcome, Outcome::Failed(_)));
 }
 

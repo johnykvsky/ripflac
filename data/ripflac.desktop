@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=riprust
+Name=ripflac
 GenericName=CD Ripper
 Comment=Rip audio CDs and prove that the files are right
-Exec=riprust %f
-Icon=riprust
+Exec=ripflac %f
+Icon=ripflac
 Terminal=false
 Categories=AudioVideo;Audio;DiscBurning;
 MimeType=application/x-cue;
-StartupWMClass=riprust
+StartupWMClass=ripflac

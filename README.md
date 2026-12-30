@@ -1,10 +1,10 @@
-# riprust
+# ripflac
 
 Rips audio CDs, and proves that the files are right. For people who want every bit of the disc, and
 want to know when they did not get it.
 
-[![CI](https://github.com/johnykvsky/riprust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/riprust/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjohnykvsky%2Friprust%2Fmain%2FCargo.toml&query=%24.package.version&prefix=v&label=version&color=brightgreen)
+[![CI](https://github.com/johnykvsky/ripflac/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/ripflac/actions/workflows/ci.yml)
+![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjohnykvsky%2Fripflac%2Fmain%2FCargo.toml&query=%24.package.version&prefix=v&label=version&color=brightgreen)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey)
@@ -12,7 +12,7 @@ want to know when they did not get it.
 
 ![The window while a disc is ripped](screenshot.png)
 
-riprust is inspired by [cyanrip](https://github.com/cyanreg/cyanrip), a command line ripper. It is
+ripflac is inspired by [cyanrip](https://github.com/cyanreg/cyanrip), a command line ripper. It is
 written from scratch in Rust, has a window, and
 [does some things differently](#what-is-different-from-cyanrip).
 
@@ -43,7 +43,7 @@ written from scratch in Rust, has a window, and
 - Loudness tags (ReplayGain 2.0, and R128 for Opus) for tracks and album.
 - For each gap: keep it in the track before, leave it out, put it in front of its own track, or into a file
   of its own. A hidden track in front of track 1 is found and kept.
-- CUE sheet. With WAV files, riprust can open its own CUE sheet and gets the same disc again.
+- CUE sheet. With WAV files, ripflac can open its own CUE sheet and gets the same disc again.
 - Pre-emphasis is kept in lossless files and noted in the CUE sheet, or corrected if you want that. Lossy
   files are always corrected. HDCD codes are found and reported, never decoded.
 - File and folder names from templates, with an example that changes while you type.
@@ -72,11 +72,11 @@ written from scratch in Rust, has a window, and
 
 ## Download
 
-[Releases](https://github.com/johnykvsky/riprust/releases) have a build for x86-64, made on Ubuntu 24.04:
+[Releases](https://github.com/johnykvsky/ripflac/releases) have a build for x86-64, made on Ubuntu 24.04:
 it needs glibc 2.39 or newer. To install it for the current user, with `~/.local/bin` in your `PATH`:
 
 ```sh
-tar -xzf riprust-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
+tar -xzf ripflac-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
 update-desktop-database ~/.local/share/applications
 ```
 
@@ -98,9 +98,9 @@ Put in a CD and press **Read disc**, choose the release, press **Rip**. A CUE sh
 **Open image**, dropped onto the window, or given on the command line:
 
 ```sh
-riprust               # the disc in the first drive
-riprust /dev/sr1      # another drive
-riprust album.cue     # a disc image
+ripflac               # the disc in the first drive
+ripflac /dev/sr1      # another drive
+ripflac album.cue     # a disc image
 ```
 
 | Key | |
@@ -115,7 +115,7 @@ riprust album.cue     # a disc image
 
 ### The offset of your drive
 
-Every drive model reads a little too early or too late. riprust looks up the right number when it sees a
+Every drive model reads a little too early or too late. ripflac looks up the right number when it sees a
 drive for the first time, and shows it in the status bar. If it says "not known", put in a popular CD and use
 **Drive → Find with this disc**. If a disc gives several answers, take the one that a second disc gives too.
 
@@ -133,8 +133,8 @@ Point at a result to see checksums and files.
 
 ## Settings
 
-Everything is in the window. The file is `~/.config/riprust/config.toml`; comments and your own order are
-kept. The size of the window is remembered in `~/.local/state/riprust/state.toml`.
+Everything is in the window. The file is `~/.config/ripflac/config.toml`; comments and your own order are
+kept. The size of the window is remembered in `~/.local/state/ripflac/state.toml`.
 
 Names are made from these fields: `{albumartist}` `{album}` `{year}` `{date}` `{genre}` `{edition}` `{label}`
 `{catalognumber}` `{disc}` `{discs}` `{disctitle}` `{track}` `{title}` `{artist}` `{format}`. What is in `[square
@@ -144,7 +144,7 @@ With several formats, each gets a folder of its own, unless the folder name cont
 
 ## Privacy
 
-riprust asks MusicBrainz, the Cover Art Archive, AccurateRip and the CUETools database about the track
+ripflac asks MusicBrainz, the Cover Art Archive, AccurateRip and the CUETools database about the track
 list of your disc, and gets the list of drive offsets from AccurateRip. Each can be turned off. It never
 sends results or anything about you.
 
@@ -187,7 +187,7 @@ These run by hand:
 ```sh
 cargo test -- --ignored real_servers                       # asks the real databases
 cargo test --release -- --ignored full_disc --nocapture    # how long 70 minutes take
-RIPRUST_SCREENSHOTS=/some/folder cargo test app::          # pictures of the window
+RIPFLAC_SCREENSHOTS=/some/folder cargo test app::          # pictures of the window
 ```
 
 | Folder | |
@@ -201,4 +201,4 @@ RIPRUST_SCREENSHOTS=/some/folder cargo test app::          # pictures of the win
 
 [MIT](LICENSE). Thanks to cyanrip, CUETools and AccurateRip for showing how it is done.
 The licenses of the libraries and fonts in the program are in the release archive, in
-`share/licenses/riprust/THIRD-PARTY-LICENSES.txt`.
+`share/licenses/ripflac/THIRD-PARTY-LICENSES.txt`.

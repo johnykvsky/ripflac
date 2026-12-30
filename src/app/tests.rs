@@ -1,5 +1,5 @@
 //! Uses the window like a person would. No display is needed.
-//! Set `RIPRUST_SCREENSHOTS` to a folder to get pictures.
+//! Set `RIPFLAC_SCREENSHOTS` to a folder to get pictures.
 
 use super::*;
 use crate::disc::SECTOR;
@@ -124,7 +124,7 @@ fn type_into(window: &mut Window, label: &str, text: &str) {
 }
 
 fn screenshot(window: &mut Window, name: &str) {
-    if let Some(folder) = std::env::var_os("RIPRUST_SCREENSHOTS") {
+    if let Some(folder) = std::env::var_os("RIPFLAC_SCREENSHOTS") {
         let image = window.render().unwrap();
         image.save(Path::new(&folder).join(name)).unwrap();
     }
@@ -134,7 +134,7 @@ fn screenshot(window: &mut Window, name: &str) {
 fn the_version_is_on_the_screen() {
     let dir = tempfile::tempdir().unwrap();
     let mut window = start(dir.path(), None);
-    assert_eq!(VERSION, "riprust 0.0.1");
+    assert_eq!(VERSION, "ripflac 0.0.2");
     assert!(window.query_by_label(VERSION).is_some());
     assert!(window.query_by_label("No disc").is_some());
     screenshot(&mut window, "empty.png");

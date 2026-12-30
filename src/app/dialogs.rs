@@ -110,7 +110,7 @@ pub fn judge_log(path: &Path) -> (String, String) {
         Seal::Changed => ("The log was changed", "Its checksum does not fit the text."),
         Seal::Missing => (
             "No checksum",
-            "This is not a log of riprust, or its end is missing.",
+            "This is not a log of ripflac, or its end is missing.",
         ),
     };
     (title.into(), format!("{name}\n\n{detail}"))

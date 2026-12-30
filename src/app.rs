@@ -29,7 +29,7 @@ mod tests;
 mod view;
 mod work;
 
-pub const VERSION: &str = concat!("riprust ", env!("CARGO_PKG_VERSION"));
+pub const VERSION: &str = concat!("ripflac ", env!("CARGO_PKG_VERSION"));
 
 /// A disc, and what the user made of it.
 struct Loaded {
@@ -501,7 +501,7 @@ impl App {
 
     /// Takes all answers that have arrived.
     fn receive(&mut self) {
-        let lost = || "Something went wrong inside riprust.".to_owned();
+        let lost = || "Something went wrong inside ripflac.".to_owned();
         if let Some(found) = self.lookups.names.answer(|| Found::Failed(lost()))
             && let Some(loaded) = &mut self.loaded
         {
@@ -594,7 +594,7 @@ impl App {
                 Err(TryRecvError::Disconnected) => {
                     self.task = None;
                     self.quit_after_rip = false;
-                    self.tell(Mood::Bad, "Something went wrong inside riprust.".into());
+                    self.tell(Mood::Bad, "Something went wrong inside ripflac.".into());
                     return;
                 }
             };

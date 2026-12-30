@@ -103,7 +103,7 @@ pub fn write(path: &Path, format: Format, tags: &Tags) -> Result<(), String> {
         (ItemKey::MusicBrainzReleaseGroupId, album.group_id.clone()),
         (
             ItemKey::EncodedBy,
-            concat!("riprust ", env!("CARGO_PKG_VERSION")).into(),
+            concat!("ripflac ", env!("CARGO_PKG_VERSION")).into(),
         ),
     ];
     if let Some(track) = tags.number {

@@ -2527,8 +2527,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "riprust"
-version = "0.0.1"
+name = "ripflac"
+version = "0.0.2"
 dependencies = [
  "base64",
  "crc32fast",

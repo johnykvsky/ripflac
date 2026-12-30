@@ -13,9 +13,9 @@ use std::path::PathBuf;
 
 /// Also the name of the .desktop file and its `StartupWMClass`, so that desktops
 /// find the icon.
-const APP_ID: &str = "riprust";
+const APP_ID: &str = "ripflac";
 /// Wayland takes the icon from the .desktop file, X11 needs it from the window.
-const ICON: &[u8] = include_bytes!("../data/riprust.png");
+const ICON: &[u8] = include_bytes!("../data/ripflac.png");
 
 fn main() -> eframe::Result {
     // `args()` would panic on a file name that is not UTF-8.
@@ -42,7 +42,7 @@ fn main() -> eframe::Result {
         .value
         .window;
     let window = ViewportBuilder::default()
-        .with_title("riprust")
+        .with_title("ripflac")
         .with_app_id(APP_ID)
         .with_icon(eframe::icon_data::from_png_bytes(ICON).unwrap_or_default())
         .with_min_inner_size([900.0, 600.0]);

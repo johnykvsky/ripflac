@@ -42,7 +42,7 @@ jobs:
             echo "::error::v$version exists already: raise the version in Cargo.toml"; exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
-          echo "NAME=riprust-$version-linux-x86_64" >> "$GITHUB_ENV"
+          echo "NAME=ripflac-$version-linux-x86_64" >> "$GITHUB_ENV"
 
       - name: Install Rust
         run: |
@@ -61,9 +61,9 @@ jobs:
           make build
           make install DESTDIR="$PWD/dist/$NAME" PREFIX=
           # `make install` writes the full path of the program, which is not known here.
-          install -m644 data/riprust.desktop "dist/$NAME/share/applications/"
-          "dist/$NAME/bin/riprust" --version
-          test -s "dist/$NAME/share/licenses/riprust/THIRD-PARTY-LICENSES.txt"
+          install -m644 data/ripflac.desktop "dist/$NAME/share/applications/"
+          "dist/$NAME/bin/ripflac" --version
+          test -s "dist/$NAME/share/licenses/ripflac/THIRD-PARTY-LICENSES.txt"
           cd dist
           tar --owner=0 --group=0 -czf "$NAME.tar.gz" "$NAME"
           sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256"
@@ -74,7 +74,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v$VERSION" "dist/$NAME.tar.gz" "dist/$NAME.tar.gz.sha256" \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "riprust $VERSION" --generate-notes
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ripflac $VERSION" --generate-notes
 
       - name: Delete old releases
         env:

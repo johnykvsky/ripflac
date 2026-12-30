@@ -47,7 +47,7 @@ def main(target):
             folder = Path(crate["manifest_path"]).parent
             if crate["name"] == "epaint_default_fonts":
                 fonts = (folder / "fonts", user)
-            if crate["name"] == "riprust":
+            if crate["name"] == "ripflac":
                 continue
             if license.get("source_path"):
                 add(license["text"], user)
@@ -71,7 +71,7 @@ def main(target):
     add(mit("The Rust Project Contributors"), "Rust standard library")
 
     line = "=" * 80
-    parts = ["riprust contains the software and fonts below, under these licenses."]
+    parts = ["ripflac contains the software and fonts below, under these licenses."]
     for text, users in sorted(texts.items(), key=lambda item: sorted(item[1])):
         parts.append(f"{line}\n" + "\n".join(sorted(users)) + f"\n{line}\n\n{text}")
     Path(target).write_text("\n\n".join(parts) + "\n", encoding="utf-8")

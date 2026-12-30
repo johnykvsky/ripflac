@@ -193,7 +193,7 @@ pub fn summary(plan: &Plan, report: &Report) -> String {
 fn body(plan: &Plan, report: &Report) -> Result<String, std::fmt::Error> {
     let mut out = String::new();
     let (disc, read, album) = (&plan.disc, &plan.read, &plan.album);
-    writeln!(out, "riprust {}", env!("CARGO_PKG_VERSION"))?;
+    writeln!(out, "ripflac {}", env!("CARGO_PKG_VERSION"))?;
     writeln!(out, "Started {}\n", date(report.started))?;
     writeln!(out, "Artist:         {}", album.artist)?;
     writeln!(out, "Album:          {}", album.title)?;

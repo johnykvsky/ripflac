@@ -283,7 +283,7 @@ impl App {
                 ) {
                     self.dialog = Some(Dialog::Settings(Box::new(self.config.value.clone())));
                 }
-                if tool(ui, icon::INFO, "About", "About riprust", Some(ABOUT), idle) {
+                if tool(ui, icon::INFO, "About", "About ripflac", Some(ABOUT), idle) {
                     self.dialog = Some(Dialog::About);
                 }
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
