@@ -152,6 +152,7 @@ sends results or anything about you.
 
 - Audio CDs only. Data tracks are shown, but not copied.
 - Disc images: CUE sheets with BIN or WAV files. No NRG, no cdrdao TOC files.
+  ISO files cannot hold CD audio.
 - One track is held in memory while it is read: about 10 MB per minute.
 - Results are not submitted to AccurateRip or the CUETools database, and damaged discs are not repaired
   with CUETools parity data.

@@ -208,7 +208,17 @@ fn open(path: &Path, kind: &str) -> Result<Audio, String> {
 impl Image {
     pub fn open(cue: &Path) -> Result<Self, String> {
         let problem = |e: io::Error| format!("Cannot open {}: {e}", cue.display());
-        if fs::metadata(cue).map_err(problem)?.len() > 1 << 20 {
+        let size = fs::metadata(cue).map_err(problem)?.len();
+        if cue
+            .extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("iso"))
+        {
+            return Err(format!(
+                "{} cannot be ripped: ISO files hold data, not CD audio. Open a CUE sheet with BIN or WAV files instead.",
+                cue.display()
+            ));
+        }
+        if size > 1 << 20 {
             return Err(format!("{} is not a CUE sheet.", cue.display()));
         }
         // Old sheets are not always UTF-8. Titles are not used, file names rarely suffer.
@@ -460,6 +470,19 @@ mod tests {
         assert_eq!((audio[0], audio[SECTOR], audio[SECTOR + 1]), (0, 50, 1));
         disc.read(10, &mut audio, None).unwrap();
         assert_eq!((audio[SECTOR + 99], audio[SECTOR + 100]), (53, 0));
+    }
+
+    #[test]
+    fn explains_why_an_iso_is_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        for name in ["disc.iso", "DISC.ISO"] {
+            let path = dir.path().join(name);
+            let missing = Image::open(&path).err().unwrap();
+            assert!(missing.contains("Cannot open"), "{missing}");
+            fs::write(&path, [0; 2048]).unwrap();
+            let problem = Image::open(&path).err().unwrap();
+            assert!(problem.contains("not CD audio"), "{problem}");
+        }
     }
 
     #[test]
