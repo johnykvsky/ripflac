@@ -1,0 +1,20 @@
+# Which licenses the libraries in the program may have, best first. `make licenses`
+# fails if a new one appears: read it before you add it here.
+accepted = [
+    "MIT",
+    "MIT-0",
+    "0BSD",
+    "ISC",
+    "Zlib",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "CDLA-Permissive-2.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+]
+# Only what ends up in the released program.
+targets = ["x86_64-unknown-linux-gnu"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true

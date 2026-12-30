@@ -1,0 +1,74 @@
+[package]
+name = "riprust"
+version = "0.0.1"
+edition = "2024"
+# What eframe 0.38 needs. CI checks that this version still builds.
+rust-version = "1.95"
+description = "Secure audio CD ripper that proves its rips are right"
+repository = "https://github.com/johnykvsky/riprust"
+license = "MIT"
+publish = false
+
+[dependencies]
+base64 = "0.23"
+crc32fast = "1.5"
+# Loudness for ReplayGain, as in EBU R 128.
+ebur128 = "0.1"
+# glow (OpenGL) starts faster and is smaller than the default wgpu.
+eframe = { version = "0.38.1", default-features = false, features = ["clipboard", "default_fonts", "glow", "links", "wayland", "x11"] }
+# The icons of the toolbar.
+egui-phosphor = { version = "0.15", default-features = false, features = ["regular"] }
+# Only to show the cover: the files get the original bytes.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# SG_IO, the way to send commands to the drive.
+libc = "0.2"
+# Tags of all formats, with pictures.
+lofty = "0.26"
+rfd = "0.18"
+roxmltree = "0.21"
+rustix = { version = "1", default-features = false, features = ["fs", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.11"
+sha2 = "0.11"
+# Not `toml`: that one loses the comments when it writes.
+toml_edit = { version = "0.25", features = ["serde"] }
+ureq = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Not used in code. Same version as eframe uses: without this feature the
+# window has no title bar on GNOME Wayland.
+winit = { version = "0.30", default-features = false, features = ["wayland-csd-adwaita"] }
+# Asks the desktop for light or dark.
+zbus = { version = "6.8", default-features = false, features = ["default-rt", "service"] }
+
+[dev-dependencies]
+# Without its `eframe` feature, which turns accesskit on: that builds zbus 5.
+# wgpu only draws the test screenshots.
+egui_kittest = { version = "0.38.1", default-features = false, features = ["wgpu"] }
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "deny"
+
+# `make lint` and CI turn warnings into errors. Tests are exempt, see clippy.toml.
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+dbg_macro = "warn"
+allow_attributes_without_reason = "warn"
+
+# Dependencies draw and decode; unoptimised they make debug builds sluggish.
+[profile.dev.package."*"]
+opt-level = 2
+
+# Checksums and the reader run over whole discs, also in tests.
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

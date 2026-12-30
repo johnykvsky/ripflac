@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=riprust
+GenericName=CD Ripper
+Comment=Rip audio CDs and prove that the files are right
+Exec=riprust %f
+Icon=riprust
+Terminal=false
+Categories=AudioVideo;Audio;DiscBurning;
+MimeType=application/x-cue;
+StartupWMClass=riprust
